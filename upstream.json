@@ -1,6 +1,6 @@
 {
-  "version": "2.2.0",
-  "sha": "42c66aedcd10303d63d2d1f6c68117ddfa48d9c8",
-  "built_at": "2026-12-14T21:57:41Z",
-  "reason": "security"
+  "version": "2.3.3",
+  "sha": "7e7fcbf41b507349973ea8e6e13cec058ecea389",
+  "built_at": "2026-12-16T00:54:24Z",
+  "reason": "release"
 }
