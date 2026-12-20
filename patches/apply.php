@@ -7,20 +7,10 @@
 
 $app = rtrim($argv[1] ?? '/var/www/opennit', '/');
 
-$fixes = [
-    [
-        // MCP "ping" antwortet mit result = stdClass ({}); ausgang() greift darauf per
-        // Array-Zugriff zu -> "Cannot use object of type stdClass as array" -> HTTP 500
-        // nach bereits gesendeter Antwort. Clients mit Keepalive-Ping (z. B. Hermes)
-        // verwerfen die Verbindung dann immer wieder.
-        'id'   => 'mcp-ping-stdclass',
-        'file' => 'src/Controllers/McpController.php',
-        'old'  => "private static function ausgang(int \$status, array \$rumpf): string\n    {\n",
-        'new'  => "private static function ausgang(int \$status, array \$rumpf): string\n    {\n"
-                . "        // opennit-docker fix mcp-ping-stdclass: Objekte (z. B. leeres result von ping) als Arrays lesen\n"
-                . "        \$rumpf = json_decode(json_encode(\$rumpf), true) ?? [];\n",
-    ],
-];
+// Derzeit keine offenen Fixes. Neue Einträge nach diesem Schema:
+// ['id' => '…', 'file' => 'src/…', 'old' => '…', 'new' => '…'],
+// Entfernt: mcp-ping-stdclass (MCP "ping" -> HTTP 500), upstream behoben in OpenNIT 2.4.0.
+$fixes = [];
 
 $fehler = 0;
 foreach ($fixes as $f) {
